@@ -42,7 +42,7 @@ jobs:
       - name: Set up build environment
         run: |
           sudo apt update
-	  DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
+          DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
             attr ccache clang ffmpeg libbrotli-dev libbz2-dev \
             libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
             libzstd-dev linux-modules-extra-$(uname -r) lld \
@@ -53,12 +53,12 @@ jobs:
           MODULES_PACKAGE="linux-modules-extra-${KERNEL_VERSION}"
 
           if apt-cache show "$MODULES_PACKAGE" >/dev/null 2>&1; then
-              sudo apt install -y "$MODULES_PACKAGE"
+            sudo apt install -y "$MODULES_PACKAGE"
           else
-              echo "Exact package unavailable: $MODULES_PACKAGE"
+            echo "Exact package unavailable: $MODULES_PACKAGE"
 
-              # Install the Azure kernel extra-modules metapackage
-              sudo apt install -y linux-modules-extra-azure
+            # Install the Azure kernel extra-modules metapackage
+            sudo apt install -y linux-modules-extra-azure
           fi
 
           sudo modprobe erofs
